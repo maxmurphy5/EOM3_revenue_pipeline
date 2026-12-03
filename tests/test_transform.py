@@ -62,27 +62,28 @@ def test_add_targets_works_out_the_percentage():
 
 # ---------------------------------------------------------------- unfinished tests: your turn
 
-def todo_test_clean_targets_reads_dates_day_first():
+def test_clean_targets_reads_dates_day_first():
     """Finance writes dates as dd/mm/yyyy: 01/03/2007 is 1 March 2007."""
     targets = clean_targets(make_targets(["Store 1"], ["01/03/2007"]))
-    pytest.fail("Write your assert, then delete this line")
+    assert targets["month"].tolist() == [pd.Timestamp("2007-03-01")]
 
 
-def todo_test_clean_targets_reads_every_store_format():
+def test_clean_targets_reads_every_store_format():
     """Finance types the store in different ways. All three of these are store 2."""
     targets = clean_targets(make_targets(["Store 2", "store 2", "STORE-02"],
                                          ["01/03/2007", "01/04/2007", "01/05/2007"]))
-    pytest.fail("Write your assert, then delete this line")
+    assert targets["store_id"].tolist() == [2, 2, 2]
 
 
-def todo_test_clean_targets_keeps_only_the_latest_submission():
+def test_clean_targets_keeps_only_the_latest_submission():
     """Two targets for the same store and month: the one submitted later replaces the other."""
     targets = clean_targets(make_targets(["Store 2", "Store 2"], ["01/04/2007", "01/04/2007"],
                                          submitted=["2007-03-16", "2007-04-10"]))
-    pytest.fail("Write your assert, then delete this line")
+    assert targets["target_gbp"].tolist() == [5100]
+    # from "target_gbp": [5000 + 100 * i for i in range(n)] so 2nd target should be 5100
 
 
-def todo_test_clean_payments_keeps_unreturned_rentals():
+def test_clean_payments_keeps_unreturned_rentals():
     """A payment whose film hasn't come back yet is still revenue."""
     payments = clean_payments(make_payments(["2007-03-20", None]))
-    pytest.fail("Write your assert, then delete this line")
+    assert payments["unreturned"].tolist() == [False, True]
