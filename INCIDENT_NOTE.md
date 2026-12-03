@@ -83,6 +83,9 @@ Loaded: £60,797.86 from 14,414 payments
 Source: £60,797.86 from 14,414 payments
 Totals match the source: True
 ```
+```
+tests\test_transform.py ........     
+```
 
 ## Anything still open
 
